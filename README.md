@@ -43,7 +43,11 @@ A synthetic test document named **Employee-Test-Record.docx** was created for DL
 
 No real employee SSNs are used in this project.
 
-**Evidence:** Redacted screenshots will be stored under `screenshots/01-sharepoint-environment/`.
+**Evidence**
+
+![HR SharePoint environment](screenshots/01-sharepoint-environment/01-hr-sharepoint-site.jpg)
+
+![Synthetic employee record](screenshots/01-sharepoint-environment/02-synthetic-employee-record.jpg)
 
 ---
 
@@ -65,7 +69,11 @@ The HR SharePoint site was active and accessible in SharePoint, but it did not a
 
 This demonstrates an important deployment consideration: recently created Microsoft 365 resources may not immediately become available across every administrative portal.
 
-**Evidence:** Redacted screenshots will be stored under `screenshots/02-policy-creation/`.
+**Evidence**
+
+![DLP policy locations](screenshots/02-policy-creation/04-policy-locations.jpg)
+
+![SharePoint site picker issue](screenshots/02-policy-creation/05-sharepoint-site-picker-issue.jpg)
 
 ---
 
@@ -132,7 +140,17 @@ The conditions were reordered so that:
 
 After correcting the condition order, the DLP policy was successfully created.
 
-**Evidence:** Redacted screenshots will be stored under `screenshots/03-rule-troubleshooting/`.
+**Evidence**
+
+![Initial DLP rule](screenshots/03-rule-troubleshooting/01-initial-rule.jpg)
+
+![Restrict external access action](screenshots/03-rule-troubleshooting/03-restrict-access-action.jpg)
+
+![User notifications](screenshots/03-rule-troubleshooting/04-user-notifications.jpg)
+
+![Block External configuration error](screenshots/03-rule-troubleshooting/06-block-external-error.jpg)
+
+![Corrected condition order](screenshots/03-rule-troubleshooting/07-corrected-condition-order.jpg)
 
 ---
 
@@ -150,7 +168,11 @@ At this stage, the expected behavior is:
 - Potential matches can be reviewed.
 - The restrictive DLP action is not yet enforced.
 
-**Evidence:** Redacted screenshots will be stored under `screenshots/04-simulation/`.
+**Evidence**
+
+![Simulation mode configuration](screenshots/04-simulation/01-simulation-mode.jpg)
+
+![Policy successfully created](screenshots/04-simulation/03-policy-created.jpg)
 
 ---
 
@@ -163,6 +185,12 @@ SharePoint correctly identified the recipient as being outside the organization 
 This test generates the activity that the DLP policy is intended to evaluate.
 
 **Current result:** The external invitation was successfully created. Purview simulation processing is still in progress.
+
+![External recipient identified](screenshots/04-simulation/06-external-recipient.jpg)
+
+![External invitation confirmation](screenshots/04-simulation/07-external-invite-confirmation.jpg)
+
+![Purview simulation in progress](screenshots/04-simulation/08-simulation-in-progress.jpg)
 
 ---
 
