@@ -280,19 +280,25 @@ This distinction was important:
 
 ### Phase 8 — Enforcement
 
-After simulation validated the detection logic, the policy was moved into active enforcement.
+After simulation validated the detection logic, the DLP policy was moved from simulation into **active enforcement**.
 
-No changes were made to the working classifier or conditions.
+The Purview Policies page confirmed that **HR Sensitive Data Protection - SSN** was:
 
-The configured action remained:
+- **Mode:** On
+- **Policy sync status:** Sync completed
+- **Location:** SharePoint sites
+
+This provided direct evidence that the policy had been enabled and successfully synchronized before the final enforcement tests were performed.
+
+![DLP policy enabled with Mode On and sync completed](screenshots/2026-12-15%2012_43_57-C__Users_drolle_Desktop_2026-12-15%2012_32_50-Home%20-%20File%20Explorer.png%20-%20Greenshot.png)
+
+No changes were made to the working classifier or conditions. The configured action remained:
 
 **Block only people outside the organization**
 
-After policy deployment, SharePoint displayed restriction indicators on the affected documents.
+After the enabled policy synchronized, SharePoint displayed restriction indicators on the affected test documents.
 
-**Evidence**
-
-![Protected SharePoint documents](screenshots/06-enforcement-validation/01-protected-sharepoint-documents.webp)
+![Protected SharePoint documents after policy enforcement](screenshots/06-enforcement-validation/01-protected-sharepoint-documents.webp)
 
 ---
 
