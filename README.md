@@ -209,6 +209,10 @@ Social Security
 SSN Number
 ```
 
+After creation, the custom classifier appeared in Microsoft Purview under **Sensitive info types** as **HR Employee SSN - Lab**. This confirms that the custom SIT was successfully created and available for use in DLP policies.
+
+![Custom HR Employee SSN Lab sensitive information type in Microsoft Purview](2026-12-15%2012_50_25-C__Users_drolle_Desktop_2026-12-15%2012_32_50-Home%20-%20File%20Explorer.png%20-%20Greenshot.png)
+
 The test document was then evaluated directly against the custom SIT.
 
 **Result:** The custom SIT successfully detected the synthetic SSN-formatted value at Low, Medium, and High confidence.
