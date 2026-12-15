@@ -56,19 +56,17 @@ External sharing blocked
 
 The lab began by creating a dedicated **Human Resources SharePoint site** to represent an HR workspace where employee records could be stored and protected.
 
-Within the site, an **Employee Records** document area was used for controlled DLP testing. A synthetic Word document, **Employee-Test-Record.docx**, was created with fake employee information and synthetic SSN-formatted data. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean validation event after the DLP configuration changed.
+The site included an **Employee Records** area for the controlled DLP test documents.
 
-The lab used a **Microsoft 365 E3 license** to access the Microsoft Purview DLP functionality used throughout the project.
+![Human Resources SharePoint site and Employee Records area](screenshots/2026-12-15%2012_30_03-Greenshot.png)
 
-No real employee SSNs or production employee data were used.
-
-**Evidence**
-
-The SharePoint screenshots uploaded for this phase document the HR test environment, test document, and controlled sharing workflow.
+A synthetic Word document, **Employee-Test-Record.docx**, was then created with fake employee information and synthetic SSN-formatted data. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean validation event after the DLP configuration changed.
 
 ![Synthetic HR test document](screenshots/04-test-document-created.png)
 
-![External sharing test](screenshots/07-external-invite-confirmation.png)
+The lab used a **Microsoft 365 E3 license** to provide access to the Microsoft Purview DLP capabilities used throughout this project.
+
+No real employee SSNs or production employee data were used.
 
 ---
 
