@@ -10,6 +10,14 @@ The goal of this lab was to simulate an HR data-protection scenario in which sen
 
 The project intentionally documents both successful results and failed configurations. No real Social Security numbers or production employee data were used.
 
+## Lab Prerequisites
+
+- Microsoft 365 E3 license used for access to the Microsoft Purview DLP capabilities demonstrated in this lab
+- Microsoft Purview portal access
+- SharePoint Online
+- Test users / external recipient for controlled sharing validation
+- Synthetic test data only — no real employee PII was used
+
 ## Technologies
 
 - Microsoft Purview Data Loss Prevention (DLP)
@@ -46,17 +54,21 @@ External sharing blocked
 
 ### Phase 1 — SharePoint HR Environment
 
-A SharePoint site was used to represent an HR environment containing an **Employee Records** document area.
+The lab began by creating a dedicated **Human Resources SharePoint site** to represent an HR workspace where employee records could be stored and protected.
 
-A synthetic Word document, **Employee-Test-Record.docx**, was created for testing. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean post-configuration validation event.
+Within the site, an **Employee Records** document area was used for controlled DLP testing. A synthetic Word document, **Employee-Test-Record.docx**, was created with fake employee information and synthetic SSN-formatted data. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean validation event after the DLP configuration changed.
 
-No real employee SSNs were used.
+The lab used a **Microsoft 365 E3 license** to access the Microsoft Purview DLP functionality used throughout the project.
+
+No real employee SSNs or production employee data were used.
 
 **Evidence**
 
-![Purview DLP policies](screenshots/01-dlp-policies.png)
+The SharePoint screenshots uploaded for this phase document the HR test environment, test document, and controlled sharing workflow.
 
 ![Synthetic HR test document](screenshots/04-test-document-created.png)
+
+![External sharing test](screenshots/07-external-invite-confirmation.png)
 
 ---
 
@@ -74,15 +86,19 @@ The newly created HR SharePoint site was active but initially unavailable in the
 
 **Evidence**
 
-![DLP policy creation](screenshots/02-create-policy-template-choice.png)
+The following screenshots follow the policy workflow in the same order as the explanation above.
 
-![DLP policy name](screenshots/03-policy-name.png)
+![Create DLP policy and choose template](screenshots/02-create-policy-template-choice.png)
 
-![DLP policy locations](screenshots/04-policy-locations.png)
+![Name the HR DLP policy](screenshots/03-policy-name.png)
 
-![SharePoint site picker issue](screenshots/05-sharepoint-site-picker-issue.png)
+![Configure SharePoint as the policy location](screenshots/04-policy-locations.png)
 
-![Policy review and finish](screenshots/02-review-and-finish.png)
+![SharePoint site picker propagation issue](screenshots/05-sharepoint-site-picker-issue.png)
+
+![Review and finish the policy](screenshots/02-review-and-finish.png)
+
+![Created DLP policy](screenshots/03-policy-created.png)
 
 ---
 
@@ -148,9 +164,9 @@ This became an important troubleshooting lesson: **validate the classifier indep
 
 **Evidence**
 
-![Simulation mode](screenshots/01-simulation-mode.png)
+![Policy configured in simulation mode](screenshots/01-simulation-mode.png)
 
-![Simulation in progress](screenshots/08-simulation-in-progress.jpg)
+![Simulation running while the built-in SSN rule produced no expected match](screenshots/08-simulation-in-progress.jpg)
 
 ---
 
@@ -206,11 +222,11 @@ Content contains
 
 **Evidence**
 
+After the custom classification logic was incorporated into the DLP workflow, notification and incident-reporting behavior was configured for validation.
+
 ![User notification configuration](screenshots/04-user-notifications.png)
 
 ![Incident reporting configuration](screenshots/05-incident-reporting.png)
-
-![Policy created](screenshots/03-policy-created.png)
 
 ---
 
