@@ -72,29 +72,29 @@ No real employee SSNs or production employee data were used.
 
 ### Phase 2 — DLP Policy Creation
 
-A custom Purview DLP policy was created:
+A custom Microsoft Purview DLP policy was created to protect the HR test data.
 
 **Policy:** `HR Sensitive Data Protection - SSN`
 
-The policy was configured for SharePoint content.
-
-#### Troubleshooting: SharePoint Site Picker
-
-The newly created HR SharePoint site was active but initially unavailable in the Purview location picker. Rather than wait for portal propagation, the lab continued with all SharePoint sites selected.
-
-**Evidence**
-
-The following screenshots follow the policy workflow in the same order as the explanation above.
+The policy creation workflow began by selecting the policy/template options and assigning the HR-focused policy name.
 
 ![Create DLP policy and choose template](screenshots/02-create-policy-template-choice.png)
 
 ![Name the HR DLP policy](screenshots/03-policy-name.png)
 
-![Configure SharePoint as the policy location](screenshots/04-policy-locations.png)
+The policy was then scoped to **SharePoint sites**. Because the newly created Human Resources site was not immediately available in the Purview site picker, the lab continued with **All sites** selected for SharePoint.
 
-![SharePoint site picker propagation issue](screenshots/05-sharepoint-site-picker-issue.png)
+![SharePoint selected as the DLP policy location](screenshots/2026-12-15%2012_32_50-Home%20-%20File%20Explorer.png)
 
-![Review and finish the policy](screenshots/02-review-and-finish.png)
+#### Troubleshooting: SharePoint Site Picker
+
+The Human Resources SharePoint site was confirmed as active in SharePoint administration, but Purview did not immediately make the site available for individual selection. This was treated as a portal/site propagation issue rather than a failure of the DLP policy itself.
+
+![Human Resources site confirmed active while troubleshooting site selection](screenshots/05-sharepoint-site-picker-issue.png)
+
+After confirming the policy scope, the configuration was reviewed and created.
+
+![Review and finish the DLP policy](screenshots/02-review-and-finish.png)
 
 ![Created DLP policy](screenshots/03-policy-created.png)
 
