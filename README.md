@@ -54,9 +54,9 @@ No real employee SSNs were used.
 
 **Evidence**
 
-![HR SharePoint environment](screenshots/01-sharepoint-environment/01-hr-sharepoint-site.jpg)
+![Purview DLP policies](screenshots/01-dlp-policies.png)
 
-![Synthetic employee record](screenshots/01-sharepoint-environment/02-synthetic-employee-record.jpg)
+![Synthetic HR test document](screenshots/04-test-document-created.png)
 
 ---
 
@@ -74,9 +74,15 @@ The newly created HR SharePoint site was active but initially unavailable in the
 
 **Evidence**
 
-![DLP policy locations](screenshots/02-policy-creation/04-policy-locations.jpg)
+![DLP policy creation](screenshots/02-create-policy-template-choice.png)
 
-![SharePoint site picker issue](screenshots/02-policy-creation/05-sharepoint-site-picker-issue.jpg)
+![DLP policy name](screenshots/03-policy-name.png)
+
+![DLP policy locations](screenshots/04-policy-locations.png)
+
+![SharePoint site picker issue](screenshots/05-sharepoint-site-picker-issue.png)
+
+![Policy review and finish](screenshots/02-review-and-finish.png)
 
 ---
 
@@ -110,13 +116,17 @@ The external-sharing condition was moved to the first position and joined to the
 
 **Evidence**
 
-![Initial DLP rule](screenshots/03-rule-troubleshooting/01-initial-rule.jpg)
+![Initial DLP rule](screenshots/01-initial-rule.jpg)
 
-![Restrict external access action](screenshots/03-rule-troubleshooting/03-restrict-access-action.jpg)
+![SSN condition](screenshots/02-ssn-condition.png)
 
-![Block External configuration error](screenshots/03-rule-troubleshooting/06-block-external-error.jpg)
+![Restrict external access action](screenshots/03-restrict-access-action.jpg)
 
-![Corrected condition order](screenshots/03-rule-troubleshooting/07-corrected-condition-order.jpg)
+![External recipient condition](screenshots/06-external-recipient.png)
+
+![Block External configuration error](screenshots/06-block-external-error.png)
+
+![Corrected condition order](screenshots/07-corrected-condition-order.jpg)
 
 ---
 
@@ -135,6 +145,12 @@ Changing the confidence level in the DLP rule did not solve the standalone class
 Instead of continuing to guess values that might satisfy the built-in classifier, a custom sensitive information type was created specifically for synthetic lab data.
 
 This became an important troubleshooting lesson: **validate the classifier independently before troubleshooting the entire DLP policy.**
+
+**Evidence**
+
+![Simulation mode](screenshots/01-simulation-mode.png)
+
+![Simulation in progress](screenshots/08-simulation-in-progress.jpg)
 
 ---
 
@@ -187,6 +203,14 @@ Content contains
     → High confidence
     → Instance count: 1 to Any
 ```
+
+**Evidence**
+
+![User notification configuration](screenshots/04-user-notifications.png)
+
+![Incident reporting configuration](screenshots/05-incident-reporting.png)
+
+![Policy created](screenshots/03-policy-created.png)
 
 ---
 
