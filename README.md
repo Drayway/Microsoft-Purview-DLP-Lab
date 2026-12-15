@@ -60,9 +60,18 @@ The site included an **Employee Records** area for the controlled DLP test docum
 
 ![Human Resources SharePoint site and Employee Records area](screenshots/2026-12-15%2012_30_03-Greenshot.png)
 
-A synthetic Word document, **Employee-Test-Record.docx**, was then created with fake employee information and synthetic SSN-formatted data. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean validation event after the DLP configuration changed.
+A synthetic Word document, **Employee-Test-Record.docx**, was then created to provide controlled sensitive-data content for the DLP test. The document contained:
 
-![Synthetic HR test document](screenshots/04-test-document-created.png)
+- A fictional employee name and employee ID
+- **Department:** Human Resources
+- A synthetic SSN-formatted value: `987-65-4320`
+- **Classification:** Confidential – HR Use Only
+
+The SSN-formatted value was intentionally synthetic and was used only to test sensitive-information detection. No real employee PII was used.
+
+![Contents of the synthetic HR employee test record](2026-12-15%2012_46_48-C__Users_drolle_Desktop_2026-12-15%2012_32_50-Home%20-%20File%20Explorer.png%20-%20Greenshot.png)
+
+A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean validation event after the DLP configuration changed.
 
 The lab used a **Microsoft 365 E3 license** to provide access to the Microsoft Purview DLP capabilities used throughout this project.
 
