@@ -1,37 +1,46 @@
 # Microsoft Purview DLP Lab
 
-Microsoft Purview Data Loss Prevention lab demonstrating sensitive data detection, external sharing controls, policy simulation, incident investigation, troubleshooting, and enforcement in Microsoft 365.
+Hands-on Microsoft Purview Data Loss Prevention lab demonstrating sensitive-data classification, SharePoint external-sharing controls, policy simulation, troubleshooting, notifications, and final enforcement in Microsoft 365.
 
-> **Project status:** In progress — the DLP policy is currently running in simulation mode. Detection, investigation, and enforcement results will be added only after they are validated.
+> **Project status: Complete — detection, notification, policy-tip, and external-sharing enforcement were validated.**
 
 ## Project Objective
 
-The goal of this lab is to simulate an HR data-protection scenario in which a Microsoft 365 administrator must identify and control sensitive employee information stored in SharePoint.
+The goal of this lab was to simulate an HR data-protection scenario in which sensitive employee information stored in SharePoint must be detected and prevented from being shared outside the organization.
 
-The lab focuses on protecting documents containing U.S. Social Security Number (SSN) data when a user attempts to share the content with someone outside the organization.
-
-Rather than immediately enforcing the policy, the control is first deployed in simulation mode so its behavior can be observed and validated before enforcement.
+The project intentionally documents both successful results and failed configurations. No real Social Security numbers or production employee data were used.
 
 ## Technologies
 
 - Microsoft Purview Data Loss Prevention (DLP)
+- Microsoft Purview Sensitive Information Types
 - Microsoft SharePoint Online
 - Microsoft 365
-- Microsoft Purview sensitive information types
+- Regular expressions and keyword-based classification
 - DLP policy simulation
-- DLP alerts and incident reporting
+- Policy tips and user notifications
+- DLP incident/alert configuration
+- External-sharing enforcement
 
-## Lab Scenario
+## Final Architecture
 
-An HR SharePoint environment contains employee records that may include sensitive personal information. A DLP policy is configured to identify documents containing the built-in **U.S. Social Security Number (SSN)** sensitive information type when those documents are shared externally.
-
-The intended policy logic is:
-
-1. Content is shared from Microsoft 365 with people outside the organization.
-2. The content contains a U.S. Social Security Number (SSN).
-3. The event is evaluated by Microsoft Purview DLP.
-4. During simulation, the activity is monitored without enforcing the restriction.
-5. After validation, the policy will be enabled to restrict external access.
+```text
+Synthetic HR document
+        ↓
+SharePoint Online
+        ↓
+Custom SIT: HR Employee SSN - Lab
+        ↓
+External-sharing condition
+        ↓
+Purview DLP policy
+        ↓
+Simulation / notification validation
+        ↓
+Policy enabled
+        ↓
+External sharing blocked
+```
 
 ## Project Phases
 
@@ -39,9 +48,9 @@ The intended policy logic is:
 
 A SharePoint site was used to represent an HR environment containing an **Employee Records** document area.
 
-A synthetic test document named **Employee-Test-Record.docx** was created for DLP testing.
+A synthetic Word document, **Employee-Test-Record.docx**, was created for testing. A second fresh document, **Employee-Test-Record-Alert-Test.docx**, was later used to generate a clean post-configuration validation event.
 
-No real employee SSNs are used in this project.
+No real employee SSNs were used.
 
 **Evidence**
 
@@ -53,21 +62,15 @@ No real employee SSNs are used in this project.
 
 ### Phase 2 — DLP Policy Creation
 
-A custom Microsoft Purview DLP policy was created:
+A custom Purview DLP policy was created:
 
 **Policy:** `HR Sensitive Data Protection - SSN`
 
-The policy was configured for SharePoint content. The lab initially attempted to scope the policy specifically to the newly created HR SharePoint site.
+The policy was configured for SharePoint content.
 
-#### Troubleshooting: SharePoint Site Not Available in Purview
+#### Troubleshooting: SharePoint Site Picker
 
-The HR SharePoint site was active and accessible in SharePoint, but it did not appear in the Purview SharePoint location picker.
-
-**Observed issue:** Purview returned no available site result when attempting to select the HR site.
-
-**Decision:** The lab continued by applying the policy to all SharePoint sites rather than waiting for the new site to become selectable.
-
-This demonstrates an important deployment consideration: recently created Microsoft 365 resources may not immediately become available across every administrative portal.
+The newly created HR SharePoint site was active but initially unavailable in the Purview location picker. Rather than wait for portal propagation, the lab continued with all SharePoint sites selected.
 
 **Evidence**
 
@@ -77,21 +80,11 @@ This demonstrates an important deployment consideration: recently created Micros
 
 ---
 
-### Phase 3 — Sensitive Information Detection Rule
+### Phase 3 — Initial DLP Rule and Block External Error
 
-A custom DLP rule was created:
+The first rule used Microsoft's built-in **U.S. Social Security Number (SSN)** sensitive information type.
 
-**Rule:** `Detect U.S. Social Security Numbers`
-
-The rule uses the Microsoft Purview built-in sensitive information type:
-
-- **U.S. Social Security Number (SSN)**
-- Confidence level: **Medium**
-- Instance count: **1 to Any**
-
-The external-sharing condition was combined with SSN detection so the rule targets sensitive HR content being shared outside the organization.
-
-Final condition order:
+The intended logic was:
 
 ```text
 Content is shared from Microsoft 365
@@ -101,44 +94,19 @@ AND
 
 Content contains
     → U.S. Social Security Number (SSN)
-    → Medium confidence
-    → Instance count: 1 to Any
 ```
 
-### DLP Action
+The action was configured as:
 
-The rule was configured to:
+**Restrict access or encrypt content in Microsoft 365 locations → Block only people outside the organization**
 
-**Restrict access or encrypt the content in Microsoft 365 locations → Block only people outside the organization.**
-
-User notifications and policy tips were enabled.
-
-Administrative alerting/incident reporting was also configured with **High** severity.
-
----
-
-### Phase 4 — Rule Configuration Error and Resolution
-
-The first attempt to complete the policy failed.
-
-Purview returned the following configuration error:
+Purview initially rejected the rule with:
 
 > To use Block External as an action, you must have 'Content is shared with people outside your organization' as the first condition along with operator 'AND' with other conditions or groups in your rule.
 
-This was intentionally retained as part of the project documentation rather than hidden.
-
-#### Root Cause
-
-The rule contained the required external-sharing condition, but Microsoft Purview required that condition to be evaluated **first** when using the Block External action.
-
 #### Resolution
 
-The conditions were reordered so that:
-
-1. **Content is shared with people outside the organization** is evaluated first.
-2. The **SSN sensitive information type** condition follows using the AND operator.
-
-After correcting the condition order, the DLP policy was successfully created.
+The external-sharing condition was moved to the first position and joined to the sensitive-information condition with **AND**.
 
 **Evidence**
 
@@ -146,119 +114,220 @@ After correcting the condition order, the DLP policy was successfully created.
 
 ![Restrict external access action](screenshots/03-rule-troubleshooting/03-restrict-access-action.jpg)
 
-![User notifications](screenshots/03-rule-troubleshooting/04-user-notifications.jpg)
-
 ![Block External configuration error](screenshots/03-rule-troubleshooting/06-block-external-error.jpg)
 
 ![Corrected condition order](screenshots/03-rule-troubleshooting/07-corrected-condition-order.jpg)
 
 ---
 
-### Phase 5 — Simulation Mode
+### Phase 4 — Built-in SSN Detection Failure
 
-The policy was deployed using **Run the policy in simulation mode**.
+After deployment in simulation mode, the policy continued to report zero matches.
 
-Policy tips were enabled during simulation.
+To isolate the problem, **Employee-Test-Record.docx** was tested directly against the built-in **U.S. Social Security Number (SSN)** sensitive information type.
 
-Simulation mode was selected deliberately so the DLP configuration could be evaluated before enforcing restrictions against users.
+The standalone SIT test did not classify the synthetic lab values used in the document. Multiple synthetic values were tested without producing the expected match.
 
-At this stage, the expected behavior is:
+Changing the confidence level in the DLP rule did not solve the standalone classification issue because the rule confidence setting does not modify how the SIT itself classifies the test document.
 
-- Purview evaluates matching content and activity.
-- Potential matches can be reviewed.
-- The restrictive DLP action is not yet enforced.
+#### Decision
+
+Instead of continuing to guess values that might satisfy the built-in classifier, a custom sensitive information type was created specifically for synthetic lab data.
+
+This became an important troubleshooting lesson: **validate the classifier independently before troubleshooting the entire DLP policy.**
+
+---
+
+### Phase 5 — Custom Sensitive Information Type
+
+A custom SIT was created:
+
+**Name:** `HR Employee SSN - Lab`
+
+**Purpose:** Detect synthetic SSN-formatted data used only in the HR DLP lab.
+
+#### Primary element
+
+Regular expression:
+
+```regex
+(\d{3}-\d{2}-\d{4})
+```
+
+- Regex ID: `HR_SSN_Regex`
+- Match type: String match
+- Recommended confidence: High
+- Character proximity: 300
+
+#### Supporting keywords
+
+The classifier also looks for HR/SSN context near the regex match:
+
+```text
+Social Security Number
+SSN
+Social Security
+SSN Number
+```
+
+The test document was then evaluated directly against the custom SIT.
+
+**Result:** The custom SIT successfully detected the synthetic SSN-formatted value at Low, Medium, and High confidence.
+
+The DLP rule was updated to use:
+
+```text
+Content is shared from Microsoft 365
+    → with people outside my organization
+
+AND
+
+Content contains
+    → HR Employee SSN - Lab
+    → High confidence
+    → Instance count: 1 to Any
+```
+
+---
+
+### Phase 6 — Simulation and Detection Validation
+
+The policy was run in **simulation with notifications** before enforcement.
+
+After the custom SIT was added, a fresh SharePoint upload displayed a sensitive-information warning. The simulation was restarted and allowed to finish policy synchronization before another controlled external-sharing event was generated.
+
+A fresh validation document was then shared externally.
+
+**Validated results:**
+
+- SharePoint recognized the document as containing sensitive information.
+- The external-sharing condition matched.
+- `HR Employee SSN - Lab` matched.
+- Microsoft 365 generated a DLP notification email.
+- SharePoint displayed a policy tip identifying both matching conditions.
 
 **Evidence**
 
-![Simulation mode configuration](screenshots/04-simulation/01-simulation-mode.jpg)
+![DLP notification email](screenshots/05-detection-investigation/01-dlp-notification-email.webp)
 
-![Policy successfully created](screenshots/04-simulation/03-policy-created.jpg)
+The notification explicitly identified:
 
----
+- Item shared with people outside the organization
+- Sensitive information type: `HR Employee SSN - Lab`
 
-### Phase 6 — External Sharing Test
-
-A synthetic HR test document was shared with an external account.
-
-SharePoint correctly identified the recipient as being outside the organization and allowed the invitation because the DLP policy was still operating in simulation mode.
-
-This test generates the activity that the DLP policy is intended to evaluate.
-
-**Current result:** The external invitation was successfully created. Purview simulation processing is still in progress.
-
-![External recipient identified](screenshots/04-simulation/06-external-recipient.jpg)
-
-![External invitation confirmation](screenshots/04-simulation/07-external-invite-confirmation.jpg)
-
-![Purview simulation in progress](screenshots/04-simulation/08-simulation-in-progress.jpg)
+This established that the detection path was working before enforcement was enabled.
 
 ---
 
-### Phase 7 — Detection and Investigation
+### Phase 7 — Alert Troubleshooting
 
-**Status: Pending**
+Administrative alerting and incident reporting were configured with **High** severity.
 
-Once Purview reports the simulated match, this phase will document:
+During troubleshooting:
 
-- Matching item
-- Sensitive information type detected
-- DLP rule/policy responsible for the match
-- SharePoint location
-- Items for review
-- DLP alert/incident information, if generated
-- Investigation findings
+- **Send an alert to admins when a rule match occurs** was enabled.
+- Email incident reporting was enabled.
+- An explicit administrator recipient was added to the alert configuration.
+- A new document was used to create a fresh test event after policy synchronization.
 
-No detection result is claimed until Purview produces the evidence.
+The user-facing DLP notification and SharePoint policy tip were generated successfully, while the expected administrative alert behavior was not consistently observed during the simulation tests.
+
+Rather than changing the already-proven detection logic, this was documented separately as an alert/reporting observation.
+
+This distinction was important:
+
+**Detection and notification were validated independently from administrative alert delivery.**
 
 ---
 
 ### Phase 8 — Enforcement
 
-**Status: Pending**
+After simulation validated the detection logic, the policy was moved into active enforcement.
 
-After the simulation result is validated, the DLP policy will be moved into enforcement.
+No changes were made to the working classifier or conditions.
 
-A new controlled external-sharing test will then be performed to validate the configured restriction.
+The configured action remained:
 
-The expected control is to restrict external users from accessing SharePoint content that satisfies both the external-sharing and SSN conditions.
+**Block only people outside the organization**
 
-Actual enforcement behavior will be documented after testing rather than assumed.
+After policy deployment, SharePoint displayed restriction indicators on the affected documents.
+
+**Evidence**
+
+![Protected SharePoint documents](screenshots/06-enforcement-validation/01-protected-sharepoint-documents.webp)
 
 ---
 
-### Phase 9 — Final Validation
+### Phase 9 — Final Enforcement Validation
 
-**Status: Pending**
+A controlled external-sharing attempt was performed against the protected test document.
 
-The final phase will compare:
+SharePoint prevented the share and displayed:
 
-**Simulation**
-- Sensitive sharing activity is evaluated.
-- The external share is allowed while the policy is being tested.
+> This item contains sensitive information. It can't be shared with people outside your organization.
 
-**Enforcement**
-- Sensitive sharing activity is evaluated.
-- External access is restricted according to the configured DLP control.
+The **Send** control was unavailable, demonstrating that the policy was enforcing the configured restriction rather than only warning the user.
 
-Final screenshots and observations will be added after validation.
+**Evidence**
+
+![External sharing blocked](screenshots/06-enforcement-validation/02-external-sharing-blocked.webp)
+
+The policy-tip details also identified both reasons for the block:
+
+- Item is shared with people outside the organization.
+- Item contains `HR Employee SSN - Lab`.
+
+![Enforcement policy tip](screenshots/06-enforcement-validation/03-enforcement-policy-tip.webp)
+
+### Final Result
+
+```text
+Synthetic SSN-formatted data
+        ↓
+Custom SIT detection
+        ↓
+External-sharing condition matched
+        ↓
+Purview DLP rule matched
+        ↓
+User notification + policy tip
+        ↓
+Policy enabled
+        ↓
+External sharing blocked
+```
+
+**Result: Successful end-to-end DLP enforcement validation.**
 
 ## Troubleshooting & Lessons Learned
 
-### 1. New SharePoint Site Was Not Selectable in Purview
+### 1. New Microsoft 365 Resources May Require Propagation Time
 
-A newly created SharePoint HR site did not appear in the Purview location picker even though the site was active. The lab continued with all SharePoint sites selected.
+The HR SharePoint site did not immediately appear in the Purview location picker. The lab continued with a broader SharePoint scope rather than treating portal propagation as a policy failure.
 
-### 2. Block External Required Specific Rule Logic
+### 2. Block External Requires Specific Condition Ordering
 
-Purview rejected the first rule configuration because the external-sharing condition was not the first condition. Reordering the conditions resolved the error.
+Purview required the external-sharing condition to be the first condition when the **Block External** action was used. Reordering the rule resolved the configuration error.
 
-### 3. Simulation Does Not Equal Enforcement
+### 3. Test the Classifier Independently
 
-The external SharePoint invitation succeeding during simulation is expected. Simulation is being used to validate detection before enabling restrictive controls.
+The built-in U.S. SSN SIT did not classify the synthetic values used in this lab. Testing the SIT independently isolated the issue from the rest of the DLP policy.
 
-### 4. Results Are Being Documented as Observed
+### 4. Custom SITs Are Useful for Controlled Lab Data
 
-This repository intentionally includes configuration errors, troubleshooting, and pending results. The project does not present expected behavior as a successful result until it has been validated in the environment.
+A custom regex plus contextual keywords provided deterministic classification for synthetic test data without using real PII.
+
+### 5. Fresh Test Events Matter
+
+A new document was used after alert/configuration changes to avoid confusing previous document activity with a new validation event.
+
+### 6. Detection, Notification, Alerting, and Enforcement Are Separate Validation Points
+
+The project validated each layer independently instead of assuming that one successful component proved the entire control path.
+
+### 7. Keep Failed Attempts
+
+The failed built-in SIT tests, condition-order error, zero-match simulation, and alert troubleshooting were retained because they demonstrate the investigation process rather than presenting an unrealistic first-attempt success.
 
 ## Screenshot Structure
 
@@ -272,25 +341,26 @@ screenshots/
 └── 06-enforcement-validation/
 ```
 
-Screenshots published in this repository will be redacted where necessary to remove personal email addresses, tenant-specific identifiers, unnecessary URLs, and other sensitive information.
+Screenshots are redacted where necessary to remove personal email addresses, tenant-specific identifiers, unnecessary URLs, and other information not required to demonstrate the control.
 
 ## Skills Demonstrated
 
-- Microsoft Purview DLP policy configuration
-- Sensitive information type detection
-- SharePoint data protection
-- External sharing controls
-- Policy simulation and validation
-- DLP alert and incident configuration
+- Microsoft Purview DLP policy design
+- Custom Sensitive Information Type creation
+- Regex and contextual keyword classification
+- SharePoint Online data protection
+- External-sharing controls
+- DLP simulation and staged deployment
+- Policy tips and user notifications
+- DLP incident/alert configuration
 - Security control troubleshooting
-- Data protection testing methodology
+- Classification testing and root-cause isolation
 - Microsoft 365 security administration
-- Security documentation
+- Data-protection validation methodology
+- Technical security documentation
 
 ## Project Status
 
-🚧 **In Progress**
+✅ **Complete**
 
-Current stage: **DLP simulation processing**
-
-Next milestone: **Validate the SSN/external-sharing match in Purview, investigate the result, and move the policy into enforcement.**
+Validated outcome: **Sensitive HR test content containing synthetic SSN-formatted data was detected by a custom Purview SIT and prevented from being shared outside the organization by an enforced Microsoft Purview DLP policy.**
